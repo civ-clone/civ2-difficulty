@@ -6,6 +6,7 @@ import unitStrength, {
 import { COMBAT_HANDICAPS } from './RuleSets';
 import RuleSet from '@civ-clone/core-rule/RuleSet';
 import buildCost from './Rules/City/build-cost';
+import playerTurnStart from './Rules/Player/turn-start';
 
 export const register = (game: Game): void => {
   game.rules.register(
@@ -17,6 +18,15 @@ export const register = (game: Game): void => {
       turn: game.turn,
       wonderRegistry: game.wonders,
     }),
+    ...playerTurnStart(
+      game.cities,
+      game.cityBuilds,
+      game.cityGrowth,
+      game.clients,
+      game.difficulty,
+      game.rules,
+      game.turn
+    ),
     ...unitStrength(game.difficulty, game.clients)
   );
 
