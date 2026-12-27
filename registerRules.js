@@ -6,6 +6,7 @@ const strength_1 = require("./Rules/Unit/strength");
 const RuleSets_1 = require("./RuleSets");
 const RuleSet_1 = require("@civ-clone/core-rule/RuleSet");
 const build_cost_1 = require("./Rules/City/build-cost");
+const turn_start_1 = require("./Rules/Player/turn-start");
 const register = (game) => {
     game.rules.register(...(0, build_cost_1.default)(game.difficulty, game.clients, {
         cityImprovementRegistry: game.cityImprovements,
@@ -14,7 +15,7 @@ const register = (game) => {
         ruleRegistry: game.rules,
         turn: game.turn,
         wonderRegistry: game.wonders,
-    }), ...(0, strength_1.default)(game.difficulty, game.clients));
+    }), ...(0, turn_start_1.default)(game.cities, game.cityBuilds, game.cityGrowth, game.clients, game.difficulty, game.rules, game.turn), ...(0, strength_1.default)(game.difficulty, game.clients));
     // The level's combat handicaps, as a set a game can switch off.
     game.ruleSets.register(new RuleSet_1.default(RuleSets_1.COMBAT_HANDICAPS, strength_1.HUMAN_DEFENDER, strength_1.HUMAN_ATTACKER));
 };
